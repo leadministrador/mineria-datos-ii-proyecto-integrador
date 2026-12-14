@@ -135,4 +135,4 @@ gold/genai_tokens_by_org_date: 848
 Errores: ninguno
 ```
 
-![Pruebas y registro de ejecución](pruebas_y_registro.png)
+![Pruebas y registro de ejecución](cb5347c0-3998-4a5f-8f29-fe02f0228265.png)
