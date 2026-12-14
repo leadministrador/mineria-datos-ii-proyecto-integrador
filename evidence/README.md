@@ -77,3 +77,36 @@ SELECT service, cost_14d_usd FROM top_services_14d_by_org
 ```
 
 ![Consultas en Astra DB](68519630-36cf-4746-a9aa-e50320e3eb65.png)
+
+## Entrega final · analítica, marts y consultas 3 a 5
+
+Ejecución del 13/12/2026 en Colab, notebook 02 completo con "Ejecutar todas".
+
+Analítica · cost_anomaly_mart: 11.050 filas · flag_z 88 · flag_mad 123 · coinciden en 81.
+
+Tickets: Bronze 1.000 · Silver 1.000 · CSAT fuera de 1 a 5: 40 (marcados con csat_fuera_rango).
+
+Marts Gold: tickets_by_org_date 984 · revenue_by_org_month 240 · genai_tokens_by_org_date 848.
+
+Astra DB: tickets_by_severity_date 364 · revenue_by_org_month 240 · genai_tokens_by_org_date 848.
+
+```
+CONSULTA 3 · tickets críticos y tasa de SLA breach por día, 02/08 al 31/08
+SELECT ticket_date, tickets, sla_breach_rate FROM tickets_by_severity_date
+ WHERE severity = 'critical' AND ticket_date >= '2025-08-02';
+-- 15 días · 2025-08-31 1 0.0 ... 2025-08-02 1 0.0
+
+CONSULTA 4 · revenue mensual en USD con créditos e impuestos
+SELECT month, subtotal_usd, credits_usd, taxes_usd, revenue_usd
+  FROM revenue_by_org_month WHERE org_id = 'org_g8sbi4q2';
+-- 2025-08-01 920.6 61.78 193.33 1052.15
+-- 2025-07-01 333.52 0.0 70.04 403.56
+-- 2025-06-01 -487.73 0.0 102.42 -385.31
+
+CONSULTA 5 · tokens GenAI y costo estimado por día, 18/08 al 31/08
+SELECT usage_date, genai_tokens, genai_cost_usd FROM genai_tokens_by_org_date
+ WHERE org_id = 'org_pbhsahxt' AND usage_date >= '2025-08-18';
+-- 14 días · 2025-08-31 2488 24.7227 ... 2025-08-18 3752 30.663
+```
+
+![Consultas 3, 4 y 5 en Astra DB](consultas_3_4_5.png)
