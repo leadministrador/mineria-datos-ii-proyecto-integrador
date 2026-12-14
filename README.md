@@ -8,6 +8,8 @@ Pipeline de datos con PySpark, Data Lake en Parquet y Cassandra (Astra DB) para 
 
 docs/DISENO.md → documento de diseño
 
+docs/ARQUITECTURA_FINAL.md → documentación técnica: arquitectura final, modelo de serving, analítica y limitaciones
+
 docs/GOBIERNO.md → responsables, linaje, metadatos, controles, acceso, seguridad y observabilidad
 
 docs/DICCIONARIO.md → diccionario de datos de todas las zonas y tablas de Astra
