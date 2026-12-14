@@ -110,3 +110,29 @@ SELECT usage_date, genai_tokens, genai_cost_usd FROM genai_tokens_by_org_date
 ```
 
 ![Consultas 3, 4 y 5 en Astra DB](consultas_3_4_5.png)
+
+## Pruebas automáticas y registro de ejecución
+
+Ejecución del 14/12/2026 desde un entorno limpio de Colab, siguiendo el Quickstart del README (Ejecutar todas).
+
+Pruebas (tests/, pytest): 13 passed.
+
+Registro de ejecución (/content/proyecto/logs/ejecucion_<fecha>.json):
+
+```
+bronze/usage_events: 43200
+silver/usage_events: 40956
+quarantine/usage_events: 2244
+bronze/customers_orgs: 80
+bronze/users: 800
+silver/billing_monthly: 240
+silver/support_tickets: 1000
+gold/org_daily_usage_by_service: 11050
+gold/cost_anomaly_mart: 11050
+gold/tickets_by_org_date: 984
+gold/revenue_by_org_month: 240
+gold/genai_tokens_by_org_date: 848
+Errores: ninguno
+```
+
+![Pruebas y registro de ejecución](pruebas_y_registro.png)
